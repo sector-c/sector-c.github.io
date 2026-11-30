@@ -5,7 +5,13 @@ root=Path(__file__).resolve().parent
 html=(root/'index.html').read_text(encoding='utf-8')
 css=(root/'style.css').read_text(encoding='utf-8')
 def data(path):
-    return 'data:image/png;base64,'+base64.b64encode((root/path).read_bytes()).decode()
+    asset = root/path
+    if not asset.is_file():
+        # Optional guide assets may be absent from this checkout. Preserve
+        # the original relative URL and any HTML onerror fallback.
+        print(f'Optional image not bundled: {path}')
+        return path
+    return 'data:image/png;base64,'+base64.b64encode(asset.read_bytes()).decode()
 css=re.sub(r"assets/[\w./-]+\.png",lambda m:data(m.group()),css)
 html=html.replace('<link rel="stylesheet" href="style.css">','<style>\n'+css+'\n</style>')
 html=re.sub(r'(?<=src=")assets/[\w./-]+\.png',lambda m:data(m.group()),html)
