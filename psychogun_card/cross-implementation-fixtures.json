@@ -1,0 +1,328 @@
+{
+  "source": "FelizGato56/cobra_passgen.py (independent transcription of published algorithm)",
+  "sourceBlob": "0fac438152dce22aa433017aaa8f63da75a032ae",
+  "bitOrder": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "vectors": [
+    {
+      "name": "FGB",
+      "bytes": [
+        65,
+        66,
+        61,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "WMNKTMCDZ",
+        "UUOFZIBVF",
+        "UCFKVZKSS",
+        "UPNFEAMFB",
+        "FXTRXMUKW",
+        "QPUQWIXST",
+        "WMTOASUMF",
+        "UFUSFGGFS"
+      ]
+    },
+    {
+      "name": "COBRA",
+      "bytes": [
+        62,
+        74,
+        61,
+        77,
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "FJZRVEAXB",
+        "FPEQCAQCP",
+        "FYLRMHVEK",
+        "QUZQRQRJF",
+        "QYGJEEHAJ",
+        "XWPZFYYEC",
+        "FJGDDGPEP",
+        "FPPMZBAJK"
+      ]
+    },
+    {
+      "name": "ga&TO",
+      "bytes": [
+        40,
+        34,
+        28,
+        79,
+        74,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "UUOWANPAU",
+        "UQSYQUSAM",
+        "UECWODYOO",
+        "UBTYGJCMH",
+        "FGSUZNICV",
+        "QBZYMUHON",
+        "UUSRYBIOM",
+        "UZXPWMPMO"
+      ]
+    },
+    {
+      "name": "GA TO",
+      "bytes": [
+        66,
+        60,
+        0,
+        79,
+        74,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "QQGIJOKJL",
+        "QXRWDXTHH",
+        "QIYILWPLI",
+        "QYGUWBFAU",
+        "ZIKIVOXWR",
+        "WKATSEWTL",
+        "QQKTRTXLH",
+        "QXNDTQKAI"
+      ]
+    },
+    {
+      "name": "タノシイネコ",
+      "bytes": [
+        191,
+        205,
+        182,
+        167,
+        204,
+        175,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "WFQNIRDUK",
+        "WZGEYDCFE",
+        "WEPNRNWZZ",
+        "WNQEVCPGD",
+        "UECNTRBLC",
+        "FBHIPOOZW",
+        "WFGFEKNZE",
+        "WZPZBADEZ"
+      ]
+    },
+    {
+      "name": "あいうえお",
+      "bytes": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "WACPSSCEB",
+        "WOKCEEBIP",
+        "WMNLUQKRK",
+        "UECCJYSLF",
+        "UMILISWDJ",
+        "QGBGZEXRC",
+        "WAIMVVURP",
+        "WONFCCCLK"
+      ]
+    },
+    {
+      "name": "012345678",
+      "bytes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "passwords": [
+        "ZSEDISNFX",
+        "XWJHAIUQQ",
+        "XZADJQOZM",
+        "WCRGQDWPU",
+        "WVPBUUFOR",
+        "FXOGORGKX",
+        "ZSJGEVJXQ",
+        "XWAINCNEM"
+      ]
+    },
+    {
+      "name": "A ",
+      "bytes": [
+        60,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "WCKVCTGHP",
+        "WEPPBZNPJ",
+        "WJOVEMRBE",
+        "WOKPTPMTW",
+        "UJHVNTFUK",
+        "FTTLJZCBZ",
+        "WCPEXAFBJ",
+        "WEOKPFGTE"
+      ]
+    },
+    {
+      "name": "A B",
+      "bytes": [
+        60,
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "WCKVCTAYM",
+        "WEPPBXQAV",
+        "WJOVEMVOA",
+        "WOKPTLRMR",
+        "UJHVNTPCO",
+        "FTTLJZYOL",
+        "WCPEXAPOV",
+        "WEOKPFAMA"
+      ]
+    },
+    {
+      "name": "!?×÷◇•",
+      "bytes": [
+        26,
+        27,
+        15,
+        16,
+        33,
+        24,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "FXABUGRML",
+        "FGVGKNDWH",
+        "FJZBQJBFI",
+        "FTAGLFZCU",
+        "QRDBJGCHR",
+        "ZTQECNRFX",
+        "FXVUWCGFH",
+        "FEZQELJCI"
+      ]
+    },
+    {
+      "name": "゛゜ー",
+      "bytes": [
+        247,
+        248,
+        246,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "ZNSWHOTAL",
+        "ZTUNVCZTH",
+        "ZSIWBWSDI",
+        "WWWRGAZXR",
+        "WNQTZSCJO",
+        "UMKRMERUL",
+        "ZYURJTLDH",
+        "ZTEHOQOWI"
+      ]
+    },
+    {
+      "name": "'.,\\",
+      "bytes": [
+        250,
+        252,
+        251,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "passwords": [
+        "FGVXMSDJC",
+        "FKWVIICHZ",
+        "FPECFZWLW",
+        "FDDVHAPYY",
+        "QPWCKSNWF",
+        "ZDCSXEOPD",
+        "FEWBSVNLZ",
+        "FKGAGCDAW"
+      ]
+    },
+    {
+      "name": "abcXYZ019",
+      "bytes": [
+        34,
+        35,
+        36,
+        83,
+        84,
+        85,
+        1,
+        2,
+        10
+      ],
+      "passwords": [
+        "WJOAFVNRS",
+        "WPMKJEUJD",
+        "WACAXFOPY",
+        "UUOKBYIYK",
+        "UYSAHVRMT",
+        "QUXREGBPP",
+        "WJMZUDJPD",
+        "WLCCKXNYY"
+      ]
+    }
+  ]
+}
