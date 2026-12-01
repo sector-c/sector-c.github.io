@@ -8,7 +8,7 @@ def build(root):
     root = Path(root)
     html = (root/'index.html').read_text(encoding='utf-8')
     css = (root/'style.css').read_text(encoding='utf-8')
-    assets = r'assets/[\w./-]+\.png'
+    assets = r'assets/[\w./-]+\.(?:png|webp)'
 
     def data(path):
         asset = root/path
@@ -17,7 +17,8 @@ def build(root):
                 print(f'Optional image not bundled: {path}')
                 return None
             raise FileNotFoundError(f'Required artwork missing: {asset}')
-        return 'data:image/png;base64,'+base64.b64encode(asset.read_bytes()).decode('ascii')
+        mime = 'image/webp' if asset.suffix == '.webp' else 'image/png'
+        return f'data:{mime};base64,'+base64.b64encode(asset.read_bytes()).decode('ascii')
 
     def css_asset(match):
         result = data(match.group())
