@@ -1,23 +1,25 @@
 # Cobra The Arcade — Psychogun Card Password Center
 
-Unofficial, offline preservation interface styled around the supplied original website art. English/Japanese interface toggle is independent of game revision; the recovered codec is shared by CBR1 (JP) and CBR2 (EX).
+Unofficial offline preservation interface for the incoming web-reward password format shared by CBR1 (JP) and CBR2 (EX).
 
 ## Run
-Open `index.html` in a modern browser after extracting the whole directory. Alternatively use the separately distributed self-contained `psychogun_card.html` (no dependencies). No server, internet connection, or emulator required. The original-site link is optional and external.
+Open `index.html` in a browser or run `python build.py` to generate a standalone HTML file in the parent directory. No server or emulator is required for generation. The web page retains the original-site fallbacks for missing optional collectible guide images. The standalone builder embeds available artwork, hides absent optional images, and removes automatic remote image fallbacks while preserving original-source links. Missing required artwork fails the build.
 
-## Source
-- `index.html` — markup, including default English labels
-- `style.css` — compact dark arcade-site design and responsive layout
-- `app.js` — EN/JP translation, input, output, and UI state
-- `codec.js` — JavaScript port of EXP-04-002 the original Python card-reader codec
-- `assets/` — supplied original art (boss banner retained for future guide work)
-- `build.py` — regenerate standalone HTML in the parent directory
-- `test-codec.js` — Node smoke and round-trip tests
+Enter the displayed card name (1–9 characters from the known native table) or nine exact raw bytes in HEX mode. The default is one password per selected customization item, with zero key and version. The optional combined mask and nonzero parameters are experimental. The game's Customize password-entry workflow is reported working on actual hardware by FelizGato56. Sector-C has not yet tested this updated website against the original card UI or persistence.
+
+## Reconciliation and attribution
+The existing Sector-C raw-byte codec is retained. Native name mapping and item identification were adapted from [FelizGato56's Cobra The Arcade Password Generator](https://github.com/FelizGato56/Cobra-The-Arcade-Password-Generator) (source blob `0fac438152dce22aa433017aaa8f63da75a032ae`). The mapping is not plain ASCII: uppercase, lowercase, digits, symbols, Hiragana and Katakana use native bytes. Unsupported characters are rejected rather than approximated; voiced kana must be represented by known characters/marks or exact HEX bytes. No silent truncation. Trailing zero bytes are ignored for effective name length, including trailing spaces.
+
+The upstream work is MIT licensed (Copyright (c) 2026 FelizGato); see `LICENSE-FelizGato.txt`. The notice is also embedded in codec.js for standalone distribution.
 
 ## Verification
-1,024 generated passwords matched the original archived Python implementation (four nine-byte fixtures × all 256 masks, varied keys and versions). Chromium DOM tests passed: EN/JP switching, ASCII-to-HEX conversion, mask selection, known fixture, invalid checksum rejection, navigation, and 390px viewport overflow check. The environment blocks file:// navigation; the self-contained HTML was loaded with Playwright set_content for these browser checks. Native game validation of the underlying algorithm was previously performed on both revisions; this website itself has not been tested through the game's password UI.
-
-Run `node test-codec.js` for the included local smoke tests. The sample name is synthetic: COBRA followed by four zero bytes, all rewards, key/version zero -> ZBEXCKAOI.
+Run `node test-codec.js`. The regression suite checks 104 expected single-item vectors from an independent transcription of the upstream algorithm, 202 known character entries, the legacy raw-byte fixture, 1024 key/version/mask round trips, validation failures and individual/combined selection. These vectors are source-derived, not independently hardware-verified. The exact committed codec, fixture and Node test files were reconstructed locally, verified against Git blob hashes, and executed successfully with Node 22. Browser UI and full standalone rendering still need execution against a complete checkout.
 
 ## Limits
-Only the incoming web reward password format is implemented. The outgoing ranking password, card serialization, reader emulation, real name encoding, original in-game password entry, and actual identities of individual rewards remain unverified. ASCII input assumes zero padding; use exact nine raw bytes in HEX mode for real card data or Japanese names. No memory writes, network registration, analytics, or backend. The language toggle changes UI language, not card bytes.
+The original ranking password, card serialization and reader emulation remain outside scope. Combined masks and nonzero key/version values are not qualified in the game's customization interface. A valid checksum/name sum does not uniquely identify a card or prove that the game will accept a reward. No story, mode or collectible unlocks are encoded by these passwords. No memory writes or backend.
+
+## Browser and standalone regression (REV 03)
+
+The native-character picker exposes the 202 known mappings without guessing missing characters. Invalid inputs suppress generated codes, name/HEX conversion preserves invalid drafts, validation becomes stale on name changes, and experimental warnings remain visible after copying. The codec is unchanged.
+
+Run `python test-build.py` for standalone-builder tests and `python test-browser.py --page test-ui-fixture.html` for the targeted browser controller tests. Install Playwright and Chromium separately. Run `python test-browser.py` for the complete website, and `python build.py` followed by `python test-browser.py --page ../psychogun_card.html` for the standalone page. Browser tests block external requests and inline local scripts and CSS rather than navigating file://. Node codec tests, targeted Chromium tests (390px), and synthetic standalone build tests passed locally. Full deployed-page/layout testing and the original artwork bundle remain unverified; the targeted fixture does not reproduce the actual site's complete styling or guide. No CI workflow is added.
