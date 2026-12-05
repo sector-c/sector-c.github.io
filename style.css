@@ -11,7 +11,7 @@
 :root { color-scheme: light; }
 body { margin: 0; background: #383d50; background-image: radial-gradient(ellipse at center, transparent 30%, rgb(0 0 0 / .12) 100%); background-repeat: no-repeat; color: #f0f0f4; font: 14px "Archivo", system-ui, sans-serif; }
 .stage { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 24px 16px; }
-.handheld { width: min(100%, 344px); padding: 6px; border-radius: 52px 52px 36px 36px; background: var(--case-bg); box-shadow: 0 15px 32px #25252e26, 0 3px 6px #25252e36, inset 0 1px 1px #ffffffb3, inset 0 -3px 4px #0003; border: 1px solid #0003; }
+.handheld { width: min(100%, 444px); padding: 6px; border-radius: 52px 52px 36px 36px; background: var(--case-bg); box-shadow: 0 15px 32px #25252e26, 0 3px 6px #25252e36, inset 0 1px 1px #ffffffb3, inset 0 -3px 4px #0003; border: 1px solid #0003; }
 .faceplate { padding: 12px 15px 16px; border-radius: 45px 45px 24px 24px; border: 1px solid var(--seam); background: var(--case-bg); box-shadow: inset 0 1px 1px #ffffff70, 0 2px 2px #0003; }
 .top-edge { height: 19px; display: flex; justify-content: center; align-items: flex-start; }
 .top-edge span { width: 43px; height: 7px; border-radius: 3px 3px 5px 5px; background: linear-gradient(#3e4246,#181a1c); box-shadow: inset 0 1px 2px #0008, 0 1px 0 #fff6; }
@@ -21,7 +21,7 @@ body { margin: 0; background: #383d50; background-image: radial-gradient(ellipse
 .display::before { background-image: var(--mesh-image); background-size: var(--mesh-size); opacity: var(--mesh-opacity); mix-blend-mode: var(--mesh-blend, normal); }
 .display::after { background: var(--glass); }
 /* The status strip stays fixed; only the link directory scrolls. */
-.screen { position: relative; height: clamp(220px, 49vh, 340px); display: flex; flex-direction: column; padding: 8px 9px 9px; font-family: 'Matrix Sans Screen', 'Courier New', monospace; }
+.screen { position: relative; height: clamp(320px, calc(49vh + 100px), 440px); display: flex; flex-direction: column; padding: 8px 9px 9px; font-family: 'Matrix Sans Screen', 'Courier New', monospace; }
 .notification-bar { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; padding: 0 0 6px; border-bottom: 1px solid currentColor; font-size: 14px; line-height: 1.2; text-shadow: var(--glow-text); }
 #clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .screen-title { margin: 0; font: inherit; text-align: center; white-space: nowrap; }
@@ -31,6 +31,13 @@ body { margin: 0; background: #383d50; background-image: radial-gradient(ellipse
 #connection.is-offline .offline-mark { display: block; }
 #connection.is-offline path:first-child { opacity: .25; }
 .link-scroll { min-height: 0; flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--lit) transparent; overscroll-behavior: contain; touch-action: pan-y; outline: none; }
+/* The avatar uses the same active pixel color as the monochrome display. */
+.profile { display: flex; align-items: center; gap: 12px; padding: 12px 3px 12px; border-bottom: 1px solid currentColor; text-shadow: var(--glow-text); }
+.profile-avatar { flex: 0 0 72px; aspect-ratio: 1; border: 1px solid currentColor; position: relative; }
+.profile-avatar::before { content: ''; position: absolute; inset: 0; background: currentColor; mask: url("profile.svg") center / 100% 100% no-repeat; }
+.profile-copy { flex: 1; min-width: 0; }
+.profile-handle { margin: 0 0 4px; font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.profile-intro { margin: 0; font-size: 16px; line-height: 1.25; }
 .section-heading { margin: 0; padding: 8px 3px 4px; font: 18px/1.2 'Matrix Sans Screen', 'Courier New', monospace; border-bottom: 1px solid currentColor; text-shadow: var(--glow-text); }
 .links + .section-heading { padding-top: 10px; }
 
@@ -60,7 +67,7 @@ body[data-theme^="lcd-"] {
 .key:active, .key.pressed { transform: translateY(2px); box-shadow: 0 0 0 var(--key-side), 0 0 0 4px #00000010, inset 0 2px 4px #0003; }
 .key:focus-visible { outline: 2px solid #496eaa; outline-offset: 5px; }
 .confirm { width: 54px; height: 54px; margin-right: 6px; }
-@media (max-width: 350px) { .faceplate { padding-inline: 10px; } .controls { padding-inline: 17px; } .links { font-size: 21px; } .notification-bar { font-size: 12px; } }
+@media (max-width: 350px) { .faceplate { padding-inline: 10px; } .controls { padding-inline: 17px; } .links { font-size: 21px; } .notification-bar { font-size: 12px; } .profile { gap: 8px; } .profile-avatar { flex-basis: 56px; } .profile-handle { font-size: 19px; } .profile-intro { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .key { transition: none; } }
 
 /* Slightly darkened directional button experiment for better legend contrast.

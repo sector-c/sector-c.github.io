@@ -19,3 +19,7 @@ The clock shows the visitor’s local 24-hour time. The connection glyph reflect
 ## Sharing and interaction
 
 `favicon.svg` and `og-image.png` are included. Open Graph and large-card metadata point to `https://sector-c.github.io/`; update the absolute URLs if you deploy elsewhere. The static preview is 1200 × 630 pixels. The status-bar title is an H1 without visual changes. Font loading uses `swap`. Mouse hover, focus and directional navigation share one selection state.
+
+## Profile and larger display
+
+The device is 444px wide at full size, with a 440px maximum display height (both 100px larger than the previous version). The layout stays responsive on narrow screens. The introduction scrolls together with the directory, while the status strip remains fixed. Replace `profile.svg` with your own transparent monochrome silhouette or pixel-art avatar (or change the mask URL in `style.css` to a transparent PNG). The display uses the image alpha channel as a mask, so opaque backgrounds will render as a solid square. Edit the handle and welcome text in `index.html`. The included static social-sharing preview is unchanged.
