@@ -1,143 +1,81 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light" data-accent="teal">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#EAF8F8">
-  <meta name="author" content="Synyore">
-  <meta name="description" content="My little corner of the internet.">
-  <title>Synyore | SynyPlex.Site</title>
-  <!-- Flaticon Uicons: Solid Straight (fi-ss-*) -->
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-straight/css/uicons-solid-straight.css">
-  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-brands/css/uicons-brands.css">
+  <meta name="description" content="Synyore's links">
+  <title>SynyPlex.Site</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SynyPlex.Site">
+  <meta property="og:description" content="Synyore's socials and projects in a pocket-sized digital link directory.">
+  <meta property="og:url" content="https://sector-c.github.io/">
+  <meta property="og:image" content="https://sector-c.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SynyPlex handheld with Moonlight shell and blue LCD.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="vfd.css">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-  <!-- Edit custom link boxes directly in this HTML. The site-data JSON below configures the desktop shortcuts. -->
-  <header class="menubar" aria-label="Desktop menu bar">
-    <button
-      class="lightbulb-toggle"
-      id="lightbulb-toggle"
-      type="button"
-      data-action="theme-toggle"
-      aria-label="Switch to dark mode"
-      title="Switch to dark mode"
-      aria-pressed="false"
-    >
-      <i class="fi fi-ss-bulb lightbulb-icon" aria-hidden="true"></i>
-    </button>
-    <div class="menu-group">
-
-<!--
-      <div class="menu-item optional">
-        <button class="menu-trigger" data-menu="view" aria-expanded="false" aria-haspopup="true">View</button>
-        <div class="menu-popup" data-popup="view" hidden>
-          <button type="button" class="theme-menu-choice" data-theme-choice="auto" data-action="theme-auto" aria-pressed="false"><span class="theme-check"></span> Follow System</button>
-          <button type="button" class="theme-menu-choice" data-theme-choice="light" data-action="theme-light" aria-pressed="true"><span class="theme-check">✓</span> Light Theme</button>
-          <button type="button" class="theme-menu-choice" data-theme-choice="dark" data-action="theme-dark" aria-pressed="false"><span class="theme-check"></span> Dark Theme</button>
-        </div>
-      </div>  -->
-
-
-      <div class="menu-item optional">
-        <button class="menu-trigger" data-menu="special" aria-expanded="false" aria-haspopup="true">About</button>
-        <div class="menu-popup" data-popup="special" hidden>
-          <button data-action="about">About This Page…</button>
+<body data-case="white" data-theme="lcd-blue">
+  <main class="stage">
+    <article class="handheld" aria-label="SynyPlex handheld link directory">
+      <div class="faceplate">
+        <div class="top-edge" aria-hidden="true"><span></span></div>
+        <div class="bezel">
+          <div class="display">
+            <div class="screen">
+              <header class="notification-bar" aria-label="Device status">
+                <time id="clock" aria-label="Local time">--:--</time>
+                <h1 class="screen-title">SynyPlex</h1>
+                <div class="indicators">
+                  <svg id="connection" role="img" aria-label="Connection" viewBox="0 0 13 12" shape-rendering="crispEdges">
+                    <path fill="currentColor" d="M0 9h2v3H0z M3 6h2v6H3z M6 3h2v9H6z M9 0h2v12H9z"/>
+                    <path class="offline-mark" fill="currentColor" d="M0 0h2v2H0z M2 2h2v2H2z M4 4h2v2H4z M6 6h2v2H6z M8 8h2v2H8z M10 10h2v2h-2z"/>
+                  </svg>
+                  <svg id="battery" role="img" aria-label="Decorative battery indicator" viewBox="0 0 20 12" shape-rendering="crispEdges">
+                    <path fill="currentColor" fill-rule="evenodd" d="M0 1h18v10H0z M1 2v8h16V2z M18 4h2v4h-2z"/>
+                    <rect id="battery-fill" x="3" y="4" width="12" height="4" fill="currentColor"/>
+                  </svg>
+                </div>
+              </header>
+              <nav class="link-scroll" aria-label="My links" tabindex="0">
+                <h2 class="section-heading">Socials</h2>
+                <ul class="links">
+                  <!-- DEMO SOCIAL LINKS: replace href values with your own profiles and remove data-demo/title/aria-label. Add rel="me" only to links that represent your own identity. -->
+                  <li><a href="https://bsky.app/profile/bsky.app" data-demo="true" title="Temporary link to the official Bluesky account" aria-label="Bluesky (temporary official platform account)">Bluesky</a></li>
+                  <li><a href="https://x.com/X" data-demo="true" title="Temporary link to the official X.com account" aria-label="X.com (temporary official platform account)">X.com</a></li>
+                  <li><a href="https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ" data-demo="true" title="Temporary link to the official YouTube account" aria-label="YouTube (temporary official platform account)">YouTube</a></li>
+                </ul>
+                <h2 class="section-heading">Projects</h2>
+                <ul class="links">
+                  <li><a href="https://github.com/sector-c/pine-link/">PiNE.LINK</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
         </div>
       </div>
-
-
+      <div class="controls" aria-label="Handheld controls">
+        <div class="direction" role="group" aria-label="Direction buttons">
+          <button type="button" class="key up" data-action="up" aria-label="Cycle display color" title="Cycle display color"><span class="key-symbol" aria-hidden="true">Ⅰ</span></button>
+          <button type="button" class="key left" data-action="left" aria-label="Previous link" title="Previous link"><span class="key-symbol" aria-hidden="true">▲</span></button>
+          <button type="button" class="key right" data-action="right" aria-label="Cycle shell finish" title="Cycle shell finish"><span class="key-symbol" aria-hidden="true">Ⅱ</span></button>
+          <button type="button" class="key down" data-action="down" aria-label="Next link" title="Next link"><span class="key-symbol" aria-hidden="true">▼</span></button>
+        </div>
+        <button type="button" class="key confirm" data-action="select" aria-label="Open selected link" title="Open selected link"></button>
+      </div>
+    </article>
+    <div class="appearance" aria-label="Device appearance">
+      <select id="case" aria-label="Shell finish" title="Shell finish">
+        <option value="white">Moonlight</option><option value="black">Graphite</option><option value="ruby">Ruby</option><option value="arctic">Arctic</option>
+      </select>
+      <select id="theme" aria-label="Display color" title="Display color">
+        <option value="lcd-blue">Blue LCD</option><option value="lcd-orange">Orange LCD</option><option value="lcd-green">Green LCD</option><option value="turquoise">VFD Turquoise</option><option value="white">VFD White</option><option value="gold">VFD Gold</option>
+      </select>
     </div>
-    <time class="menu-clock" id="clock" aria-label="Current time"></time>
-    <button
-      type="button"
-      class="accent-cycle"
-      id="accent-cycle"
-      data-action="accent-cycle"
-      aria-label="Accent color: teal. Click to switch to blue"
-      title="Accent: teal • Next: blue"
-    >
-      <span class="accent-dot" aria-hidden="true"></span>
-    </button>
-  </header>
-  <main class="desktop">
-    <aside class="desktop-icons" aria-label="Desktop shortcuts">
-      <button class="desktop-shortcut" data-action="about"><i class="fi fi-ss-file file-icon icon-document" aria-hidden="true"></i><span class="desktop-label">Read Me</span></button>
-      <button class="desktop-shortcut" data-shortcut="photos"><i class="fi fi-ss-images file-icon icon-photo" aria-hidden="true"></i><span class="desktop-label">Photo Album</span></button>
-      <button class="desktop-shortcut" data-shortcut="music"><i class="fi fi-ss-music-alt file-icon icon-music" aria-hidden="true"></i><span class="desktop-label">Jukebox</span></button>
-      <button class="desktop-shortcut" data-shortcut="videos"><i class="fi fi-ss-film file-icon icon-video" aria-hidden="true"></i><span class="desktop-label">Cinema</span></button>
-    </aside>
-
-    <section class="generic-window" aria-labelledby="untitled-window-title">
-      <div class="window-title">
-        <span class="window-control" aria-hidden="true"><i class="fi fi-ss-cross-small"></i></span>
-        <div class="window-lines"></div>
-        <div class="window-heading" id="untitled-window-title">Home</div>
-        <div class="window-lines"></div>
-        <div class="window-title-right"><span class="window-control" aria-hidden="true"><i class="fi fi-ss-square-small"></i></span></div>
-      </div>
-      <div class="profile">
-        <div class="avatar"><i class="fi fi-ss-folder file-icon icon-folder" aria-hidden="true"></i></div>
-        <div class="profile-copy">
-          <div class="small-caption">Index</div>
-          <h1>SynyPlex.Site</h1>
-          <div class="handle">@Synyore</div>
-          <div class="bio" >Artist, designer & collector of digital things.</div>
-        </div>
-        <div class="profile-actions">
-          <button class="mac-button" type="button" data-action="share"><i class="fi fi-ss-share" aria-hidden="true"></i> Share</button>
-        </div>
-      </div>
-
-      <div class="pathbar">
-        <div class="breadcrumb"><strong><i class="fi fi-ss-caret-right" aria-hidden="true"></i> Macintosh HD</strong> <span><i class="fi fi-ss-angle-right" aria-hidden="true"></i></span> <span>My Links</span></div>
-        <span class="item-count">6 items</span>
-      </div>
-
-      <div class="link-container">
-        <div class="link-hotzone">
-          <div class="link-icon"><i class="fi fi-ss-butterfly"></i></div>
-          <div class="link-text">Bluesky</div>
-        </div>
-        <div class="link-share"><i class="fi fi-ss-copy-alt"></i></div>
-      </div>
-
-      <div class="link-container">
-        <div class="link-hotzone">
-          <div class="link-icon"><i class="fi fi-brands-twitter-alt"></i></div>
-          <div class="link-text">X.com</div>
-        </div>
-        <div class="link-share"><i class="fi fi-ss-copy-alt"></i></div>
-      </div>
-
-      <div class="link-container">
-        <div class="link-hotzone">
-          <div class="link-icon"><i class="fi fi-brands-youtube"></i></div>
-          <div class="link-text">YouTube</div>
-        </div>
-        <div class="link-share"><i class="fi fi-ss-copy-alt"></i></div>
-      </div>
-
-      <div class="pathbar">
-        <div class="breadcrumb"><strong><i class="fi fi-ss-caret-right" aria-hidden="true"></i> Macintosh HD</strong> <span><i class="fi fi-ss-angle-right" aria-hidden="true"></i></span> <span>My Links</span></div>
-        <span class="item-count">6 items</span>
-      </div>
-      <div class="untitled-body">
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-        </p>
-      </div>
-
-      <div class="statusbar">
-        <span id="status-count">6 saved links</span>
-      </div>
-    </section>
-    <p class="desk-note">A little corner of the <span>World Wide Web</span> · <span id="year"></span> · <span id="last-modified">Last Modified: …</span> · <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener noreferrer">Uicons by Flaticon</a></p>
   </main>
-  <div id="modal-root"></div>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
 </body>
 </html>
