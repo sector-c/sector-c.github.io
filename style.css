@@ -60,10 +60,6 @@ body[data-theme^="lcd-"] {
 .key:active, .key.pressed { transform: translateY(2px); box-shadow: 0 0 0 var(--key-side), 0 0 0 4px #00000010, inset 0 2px 4px #0003; }
 .key:focus-visible { outline: 2px solid #496eaa; outline-offset: 5px; }
 .confirm { width: 54px; height: 54px; margin-right: 6px; }
-.appearance { display: flex; justify-content: center; gap: 10px; max-width: 100%; }
-.appearance select { min-width: 0; color: #f0f0f4; background: #383d50; border: 1px solid #989baa; border-radius: 5px; font: 12px 'Archivo', system-ui, sans-serif; padding: 5px 7px; cursor: pointer; }
-.appearance #case { width: 104px; flex: 0 1 104px; }
-.appearance #theme { width: 144px; flex: 0 1 144px; }
 @media (max-width: 350px) { .faceplate { padding-inline: 10px; } .controls { padding-inline: 17px; } .links { font-size: 21px; } .notification-bar { font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .key { transition: none; } }
 

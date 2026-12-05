@@ -14,11 +14,22 @@ function select(index, scroll = true) {
     else if (row.bottom > viewport.bottom) screen.scrollTop += row.bottom - viewport.bottom;
   }
 }
+const appearanceOptions = {
+  case: ['white', 'black', 'ruby', 'arctic'],
+  theme: ['lcd-blue', 'lcd-orange', 'lcd-green', 'turquoise', 'white', 'gold']
+};
+function setAppearance(setting, value, persist = true) {
+  if (!appearanceOptions[setting]?.includes(value)) return;
+  body.dataset[setting] = value;
+  if (persist) {
+    try { localStorage.setItem('pda-' + setting, value); } catch {}
+  }
+}
 function cycleAppearance(setting) {
-  const control = document.getElementById(setting);
-  if (!control || !control.options.length) return;
-  control.selectedIndex = (control.selectedIndex + 1) % control.options.length;
-  control.dispatchEvent(new Event('change', { bubbles: true }));
+  const options = appearanceOptions[setting];
+  if (!options) return;
+  const index = options.indexOf(body.dataset[setting]);
+  setAppearance(setting, options[(index + 1) % options.length]);
 }
 function action(name) {
   if (name === 'up') return cycleAppearance('theme');
@@ -59,18 +70,12 @@ window.addEventListener('keydown', event => {
 window.addEventListener('keyup', () => document.querySelectorAll('.pressed').forEach(key => key.classList.remove('pressed')));
 window.addEventListener('blur', () => document.querySelectorAll('.pressed').forEach(key => key.classList.remove('pressed')));
 const params = new URLSearchParams(location.search);
-for (const setting of ['case','theme']) {
-  const control = document.getElementById(setting);
-  const allowed = [...control.options].map(option => option.value);
+for (const setting of Object.keys(appearanceOptions)) {
+  const allowed = appearanceOptions[setting];
   let saved;
   try { saved = localStorage.getItem('pda-' + setting); } catch {}
   const requested = params.get(setting) || saved;
-  if (allowed.includes(requested)) control.value = requested;
-  body.dataset[setting] = control.value;
-  control.addEventListener('change', () => {
-    body.dataset[setting] = control.value;
-    try { localStorage.setItem('pda-' + setting, control.value); } catch {}
-  });
+  setAppearance(setting, allowed.includes(requested) ? requested : allowed[0], false);
 }
 
 // Local device time and monochrome status indicators.
